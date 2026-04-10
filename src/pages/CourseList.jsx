@@ -17,7 +17,7 @@ const CourseList = () => {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 w-full flex-grow">
       <div className="mb-12">
-        <h1 className="text-4xl font-extrabold text-gray-900 dark:text-white">Available Courses</h1>
+        <h1 className="text-3xl sm:text-4xl font-extrabold text-gray-900 dark:text-white">Available Courses</h1>
         <p className="mt-4 text-xl text-gray-500 dark:text-gray-400">
           Select a subject to test your knowledge and track your progress.
         </p>
@@ -44,18 +44,18 @@ const CourseList = () => {
               </div>
             </div>
 
-            <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-3">{course.title}</h3>
+            <h3 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mb-3">{course.title}</h3>
             <p className="text-gray-600 dark:text-gray-400 mb-8 flex-grow">
               {course.description}
             </p>
 
-            <div className="flex items-center justify-between pt-6 border-t border-gray-100 dark:border-gray-800">
-              <span className="text-sm font-semibold text-gray-500 dark:text-gray-400">
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-gray-100 dark:border-gray-800">
+              <span className="text-sm font-black text-gray-400 uppercase tracking-widest">
                 {course.questionCount} Questions
               </span>
               <button
                 onClick={() => handleStart(course)}
-                className="flex items-center gap-2 bg-gray-900 dark:bg-white text-white dark:text-gray-900 px-6 py-3 rounded-xl font-bold hover:gap-3 transition-all group"
+                className="w-full sm:w-auto flex items-center justify-center gap-2 bg-gray-900 dark:bg-white text-white dark:text-gray-900 px-8 py-4 rounded-2xl font-black hover:gap-3 transition-all group shadow-xl shadow-gray-900/10 dark:shadow-white/5"
               >
                 Start Test
                 <ChevronRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />

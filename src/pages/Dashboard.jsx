@@ -34,10 +34,7 @@ const Dashboard = () => {
               <User className="w-5 h-5" />
               Account
            </Link>
-           <Link to="/settings" className="flex items-center gap-4 px-6 py-4 rounded-3xl text-gray-500 hover:bg-gray-50 dark:hover:bg-gray-800 transition-all font-bold opacity-30 cursor-not-allowed">
-              <Settings className="w-5 h-5" />
-              Settings
-           </Link>
+
         </div>
 
         <div className="mt-auto bg-gray-50 dark:bg-gray-800/50 p-6 rounded-[2rem] border border-gray-100 dark:border-gray-800">
@@ -48,7 +45,7 @@ const Dashboard = () => {
       </aside>
 
       {/* Main Content Area */}
-      <main className="flex-grow p-6 md:p-12 overflow-y-auto w-full">
+      <main className="flex-grow p-4 sm:p-12 overflow-y-auto w-full">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -58,7 +55,7 @@ const Dashboard = () => {
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-12">
             <div>
               <div className="flex items-center gap-6">
-                <h1 className="text-5xl md:text-6xl font-[1000] text-gray-900 dark:text-white tracking-tighter">
+                <h1 className="text-3xl sm:text-6xl font-[1000] text-gray-900 dark:text-white tracking-tighter">
                   Hello, {user.name.split(' ')[0]} ⚡
                 </h1>
                 <Link to="/profile" className="hidden sm:flex items-center gap-2 px-6 py-3 bg-white dark:bg-gray-900 rounded-2xl text-sm font-black text-gray-500 hover:text-blue-600 border border-gray-100 dark:border-gray-800 transition-all shadow-sm">
@@ -82,7 +79,7 @@ const Dashboard = () => {
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: idx * 0.1 }}
-                className="bg-white dark:bg-gray-900 rounded-[2.5rem] p-8 shadow-sm border border-gray-50 dark:border-gray-800 hover:shadow-2xl transition-all duration-500 group"
+                className="bg-white dark:bg-gray-900 rounded-[1.5rem] sm:rounded-[2.5rem] p-6 sm:p-8 shadow-sm border border-gray-50 dark:border-gray-800 hover:shadow-2xl transition-all duration-500 group"
               >
                 <div className="flex justify-between items-start mb-6">
                    <div className={`p-4 bg-gray-50 dark:bg-gray-800 group-hover:bg-blue-600 group-hover:text-white text-gray-400 rounded-2xl transition-all`}>
@@ -91,7 +88,7 @@ const Dashboard = () => {
                    <span className="text-xs font-black text-gray-300 uppercase tracking-widest">Live Update</span>
                 </div>
                 <p className="text-gray-500 dark:text-gray-400 font-black uppercase tracking-widest text-[10px] mb-1">{item.label}</p>
-                <h3 className="text-5xl font-black text-gray-900 dark:text-white tracking-tighter">{item.value}</h3>
+                <h3 className="text-3xl sm:text-5xl font-black text-gray-900 dark:text-white tracking-tighter">{item.value}</h3>
               </motion.div>
             ))}
           </div>
@@ -101,7 +98,7 @@ const Dashboard = () => {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4 }}
-            className="relative overflow-hidden bg-white dark:bg-gray-900 rounded-[4rem] p-12 md:p-16 shadow-2xl border border-gray-100 dark:border-gray-800 group"
+            className="relative overflow-hidden bg-white dark:bg-gray-900 rounded-[2rem] sm:rounded-[4rem] p-8 sm:p-16 shadow-2xl border border-gray-100 dark:border-gray-800 group"
           >
             <div className="absolute top-0 right-0 p-12 opacity-[0.03] group-hover:scale-110 transition-transform duration-1000">
                <Award className="w-96 h-96" />
@@ -109,16 +106,16 @@ const Dashboard = () => {
             
             <div className="relative z-10 text-left max-w-2xl">
               <span className="px-5 py-2 rounded-full border border-blue-100 dark:border-blue-900 text-blue-600 dark:text-blue-400 text-xs font-black uppercase tracking-widest mb-8 inline-block">Recommended Module</span>
-              <h2 className="text-5xl md:text-6xl font-black mb-6 tracking-tighter text-gray-900 dark:text-white leading-tight">Mathematics <br /> <span className="text-blue-600">Advanced Tier</span></h2>
+              <h2 className="text-3xl sm:text-6xl font-black mb-6 tracking-tighter text-gray-900 dark:text-white leading-tight">Mathematics <br /> <span className="text-blue-600">Advanced Tier</span></h2>
               <p className="text-gray-500 dark:text-gray-400 text-xl mb-12 font-medium italic leading-relaxed">
                 Ready to crush your previous high score? This module covers advanced calculus and logic patterns.
               </p>
               <Link
                 to="/courses"
-                className="inline-flex items-center gap-4 bg-blue-600 text-white font-black py-6 px-14 rounded-[2rem] text-2xl hover:bg-blue-700 transition-all shadow-2xl shadow-blue-500/30 active:scale-95 group/btn"
+                className="inline-flex items-center justify-center gap-4 bg-blue-600 text-white font-black py-4 sm:py-6 px-10 sm:px-14 rounded-2xl sm:rounded-[2rem] text-xl sm:text-2xl hover:bg-blue-700 transition-all shadow-2xl shadow-blue-500/30 active:scale-95 group/btn w-full sm:w-auto"
               >
                 Start assessment
-                <ArrowRight className="w-7 h-7 group-hover/btn:translate-x-2 transition-transform" />
+                <ArrowRight className="w-5 h-5 sm:w-7 sm:h-7 group-hover/btn:translate-x-2 transition-transform" />
               </Link>
             </div>
           </motion.div>

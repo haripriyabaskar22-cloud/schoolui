@@ -42,7 +42,7 @@ const Login = () => {
                   <span className="text-white text-3xl font-black">S</span>
                </div>
             </div>
-            <h2 className="text-4xl font-black text-gray-900 dark:text-white tracking-tight mb-2">SchoolUI Academy</h2>
+            <h2 className="text-3xl sm:text-4xl font-black text-gray-900 dark:text-white tracking-tight mb-2">SchoolUI Academy</h2>
             <p className="text-gray-500 dark:text-gray-400 font-medium italic">Empowering your future, one test at a time</p>
           </div>
 

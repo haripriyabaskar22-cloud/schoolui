@@ -41,7 +41,7 @@ export const AuthProvider = ({ children }) => {
       schoolName,
       role: 'student', 
       status: 'Active',
-      schoolId: 'SchoolUI academy',
+      schoolId: 'SchoolAcademy',
       testHistory: []
     };
     const updatedUsers = [...users, newUser];
