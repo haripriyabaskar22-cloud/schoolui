@@ -34,7 +34,7 @@ const Home = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: "circOut" }}
         >
-          <h1 className="text-7xl md:text-9xl font-[1000] tracking-tighter text-gray-900 dark:text-white mb-10 leading-[0.9] flex flex-col gap-2">
+          <h1 className="text-5xl sm:text-7xl md:text-9xl font-[1000] tracking-tighter text-gray-900 dark:text-white mb-10 leading-[0.9] flex flex-col gap-2">
             <span>PRECISE.</span>
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600">PROFESSIONAL.</span>
             <span>POWERFUL.</span>

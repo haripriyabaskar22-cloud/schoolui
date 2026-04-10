@@ -6,16 +6,16 @@ export const mockCourses = [
     title: 'Mathematics Advanced',
     subject: 'Maths',
     description: 'Calculus, Algebra, and Probability concepts for advanced level.',
-    questionCount: 5,
-    duration: 10, // minutes
+    questionCount: 10,
+    duration: 15, // minutes
   },
   {
     id: 'c2',
     title: 'English Literature',
     subject: 'English',
     description: 'Comprehension, grammar, and vocabulary evaluation.',
-    questionCount: 5,
-    duration: 10,
+    questionCount: 10,
+    duration: 15,
   }
 ];
 
@@ -50,6 +50,36 @@ export const mockQuestions = {
       questionText: 'Solve for y: y/4 = 5',
       options: ['10', '15', '20', '25'],
       correctAnswer: '20'
+    },
+    {
+      id: 'q11',
+      questionText: 'What is the square root of 144?',
+      options: ['10', '11', '12', '14'],
+      correctAnswer: '12'
+    },
+    {
+      id: 'q12',
+      questionText: 'What is the sum of angles in a triangle?',
+      options: ['90°', '180°', '270°', '360°'],
+      correctAnswer: '180°'
+    },
+    {
+      id: 'q13',
+      questionText: 'What is 7 squared?',
+      options: ['14', '49', '56', '64'],
+      correctAnswer: '49'
+    },
+    {
+      id: 'q14',
+      questionText: 'Solve for x: 2x - 4 = 10',
+      options: ['3', '5', '7', '9'],
+      correctAnswer: '7'
+    },
+    {
+      id: 'q15',
+      questionText: 'What is the value of 5! (5 factorial)?',
+      options: ['60', '100', '120', '150'],
+      correctAnswer: '120'
     }
   ],
   'c2': [
@@ -82,6 +112,36 @@ export const mockQuestions = {
       questionText: 'Which punctuation mark is used at the end of a question?',
       options: ['.', '!', ',', '?'],
       correctAnswer: '?'
+    },
+    {
+      id: 'q16',
+      questionText: 'Who wrote "Romeo and Juliet"?',
+      options: ['Charles Dickens', 'William Shakespeare', 'Mark Twain', 'Jane Austen'],
+      correctAnswer: 'William Shakespeare'
+    },
+    {
+      id: 'q17',
+      questionText: 'What is a person who writes a book called?',
+      options: ['Painter', 'Author', 'Actor', 'Director'],
+      correctAnswer: 'Author'
+    },
+    {
+      id: 'q18',
+      questionText: 'Which of these is a noun?',
+      options: ['Run', 'Beautiful', 'Apple', 'Quickly'],
+      correctAnswer: 'Apple'
+    },
+    {
+      id: 'q19',
+      questionText: 'What is the plural of "Child"?',
+      options: ['Childs', 'Children', 'Childrens', 'Childes'],
+      correctAnswer: 'Children'
+    },
+    {
+      id: 'q20',
+      questionText: 'Which word is an adjective?',
+      options: ['Table', 'Blue', 'Sing', 'Happily'],
+      correctAnswer: 'Blue'
     }
   ]
 };

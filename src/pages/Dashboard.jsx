@@ -2,15 +2,16 @@ import React from 'react';
 import { useAuth } from '../context/AuthContext';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { BookOpen, CheckCircle, Clock, Award, Star, TrendingUp, ArrowRight, LayoutDashboard, Settings, User } from 'lucide-react';
+import { BookOpen, CheckCircle, Clock, Award, TrendingUp, ArrowRight, LayoutDashboard, Settings, User } from 'lucide-react';
 
 const Dashboard = () => {
   const { user } = useAuth();
   
   const stats = {
-    testsTaken: 0,
-    averageScore: '0%',
-    timeSpent: '0h',
+    testsTaken: user?.testHistory?.length || 0,
+    averageScore: user?.testHistory?.length 
+      ? `${Math.round(user.testHistory.reduce((acc, curr) => acc + curr.percentage, 0) / user.testHistory.length)}%`
+      : '0%',
   };
 
   if (!user) return null;
@@ -47,7 +48,7 @@ const Dashboard = () => {
       </aside>
 
       {/* Main Content Area */}
-      <main className="flex-grow p-6 md:p-12 overflow-y-auto">
+      <main className="flex-grow p-6 md:p-12 overflow-y-auto w-full">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -57,7 +58,7 @@ const Dashboard = () => {
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-12">
             <div>
               <div className="flex items-center gap-6">
-                <h1 className="text-5xl md:text-6xl font-black text-gray-900 dark:text-white tracking-tighter">
+                <h1 className="text-5xl md:text-6xl font-[1000] text-gray-900 dark:text-white tracking-tighter">
                   Hello, {user.name.split(' ')[0]} ⚡
                 </h1>
                 <Link to="/profile" className="hidden sm:flex items-center gap-2 px-6 py-3 bg-white dark:bg-gray-900 rounded-2xl text-sm font-black text-gray-500 hover:text-blue-600 border border-gray-100 dark:border-gray-800 transition-all shadow-sm">
@@ -67,23 +68,14 @@ const Dashboard = () => {
               </div>
               <p className="text-xl text-gray-500 dark:text-gray-400 mt-2 font-medium">Ready to break your personal records today?</p>
             </div>
-            <div className="flex bg-white dark:bg-gray-900 p-3 rounded-[2rem] shadow-sm border border-gray-100 dark:border-gray-800 items-center gap-4 px-6">
-               <div className="w-10 h-10 bg-yellow-100 rounded-full flex items-center justify-center">
-                  <Star className="w-5 h-5 text-yellow-600 fill-yellow-600" />
-               </div>
-               <div>
-                  <p className="text-xs text-gray-400 font-black uppercase tracking-widest leading-none mb-1">XP Points</p>
-                  <p className="text-xl font-black text-gray-900 dark:text-white leading-none">1,240</p>
-               </div>
-            </div>
+
           </div>
 
           {/* Stats Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
             {[
               { icon: CheckCircle, label: 'Completed', value: stats.testsTaken, color: 'blue' },
               { icon: TrendingUp, label: 'Avg. Score', value: stats.averageScore, color: 'green' },
-              { icon: Clock, label: 'Study Time', value: stats.timeSpent, color: 'purple' },
             ].map((item, idx) => (
               <motion.div 
                 key={idx}

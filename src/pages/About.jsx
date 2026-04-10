@@ -56,7 +56,7 @@ const About = () => {
         transition={{ delay: 0.4 }}
         className="bg-gray-900 dark:bg-blue-950 rounded-[4rem] p-12 md:p-20 text-center text-white"
       >
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-12">
           <div>
              <h4 className="text-5xl font-black mb-2">10k+</h4>
              <p className="text-blue-400 font-bold uppercase tracking-widest text-sm">Tests Taken</p>

@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { motion, AnimatePresence } from 'framer-motion';
-import { User, Mail, Lock, CheckCircle, AlertCircle, Eye, EyeOff } from 'lucide-react';
+import { User, Mail, Lock, CheckCircle, AlertCircle, Eye, EyeOff, School } from 'lucide-react';
 
 const Signup = () => {
   const [formData, setFormData] = useState({
@@ -10,6 +10,7 @@ const Signup = () => {
     email: '',
     phone: '',
     location: '',
+    schoolName: '',
     password: '',
     confirmPassword: ''
   });
@@ -35,7 +36,7 @@ const Signup = () => {
       return;
     }
 
-    const result = signUp(formData.name, formData.email, formData.password, formData.location, formData.phone);
+    const result = signUp(formData.name, formData.email, formData.password, formData.location, formData.phone, formData.schoolName);
     if (result.success) {
       navigate('/login');
     } else {
@@ -120,6 +121,20 @@ const Signup = () => {
                   onChange={(e) => setFormData({ ...formData, location: e.target.value })}
                   className="w-full pl-12 pr-4 py-4 rounded-2xl border border-gray-100 dark:border-gray-800 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all"
                   placeholder="e.g. Chennai, Tamil Nadu"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-1 ml-1 lowercase tracking-wider opacity-60">School Name</label>
+              <div className="relative group">
+                <School className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 group-focus-within:text-blue-600 transition-colors" />
+                <input
+                  type="text"
+                  value={formData.schoolName}
+                  onChange={(e) => setFormData({ ...formData, schoolName: e.target.value })}
+                  className="w-full pl-12 pr-4 py-4 rounded-2xl border border-gray-100 dark:border-gray-800 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all"
+                  placeholder="e.g. St. James High School"
                 />
               </div>
             </div>

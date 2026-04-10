@@ -10,7 +10,7 @@ const Profile = () => {
     name: user?.name || '',
     phone: user?.phone || '',
     location: user?.location || '',
-    schoolId: user?.schoolId || ''
+    schoolName: user?.schoolName || user?.schoolId || ''
   });
 
   if (!user) return null;
@@ -25,7 +25,7 @@ const Profile = () => {
       name: user.name,
       phone: user.phone,
       location: user.location,
-      schoolId: user.schoolId
+      schoolName: user.schoolName || user.schoolId
     });
     setIsEditing(false);
   };
@@ -107,16 +107,16 @@ const Profile = () => {
                       <School className="w-6 h-6" />
                     </div>
                     <div className="flex-grow">
-                      <p className="text-xs text-gray-400 uppercase font-bold tracking-wider">Institution</p>
+                      <p className="text-xs text-gray-400 uppercase font-bold tracking-wider">School Name</p>
                       {isEditing ? (
                         <input
                           type="text"
-                          value={formData.schoolId}
-                          onChange={(e) => setFormData({ ...formData, schoolId: e.target.value })}
+                          value={formData.schoolName}
+                          onChange={(e) => setFormData({ ...formData, schoolName: e.target.value })}
                           className="w-full bg-gray-50 dark:bg-gray-700 text-gray-700 dark:text-gray-200 font-semibold px-2 py-1 rounded-lg outline-none focus:ring-1 focus:ring-blue-500"
                         />
                       ) : (
-                        <p className="text-gray-700 dark:text-gray-200 font-semibold">{user.schoolId}</p>
+                        <p className="text-gray-700 dark:text-gray-200 font-semibold">{user.schoolName || user.schoolId}</p>
                       )}
                     </div>
                   </div>

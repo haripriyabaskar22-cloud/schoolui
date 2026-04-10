@@ -27,7 +27,7 @@ export const AuthProvider = ({ children }) => {
     }
   }, [darkMode]);
 
-  const signUp = (name, email, password, location = '', phone = '') => {
+  const signUp = (name, email, password, location = '', phone = '', schoolName = '') => {
     if (users.find(u => u.email === email)) {
       return { success: false, message: 'User already exists' };
     }
@@ -38,9 +38,11 @@ export const AuthProvider = ({ children }) => {
       password, 
       location,
       phone,
+      schoolName,
       role: 'student', 
       status: 'Active',
-      schoolId: 'SchoolUI academy'
+      schoolId: 'SchoolUI academy',
+      testHistory: []
     };
     const updatedUsers = [...users, newUser];
     setUsers(updatedUsers);

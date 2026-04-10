@@ -1,9 +1,11 @@
 import React, { createContext, useContext, useState } from 'react';
 import { mockQuestions } from '../data/mock';
+import { useAuth } from './AuthContext';
 
 const TestContext = createContext();
 
 export const TestProvider = ({ children }) => {
+  const { user, updateUser } = useAuth();
   const [activeCourseId, setActiveCourseId] = useState(null);
   const [questions, setQuestions] = useState([]);
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
@@ -47,6 +49,20 @@ export const TestProvider = ({ children }) => {
     });
     setScore(currentScore);
     setIsFinished(true);
+
+    // Save to user history if logged in
+    if (user) {
+      const result = {
+        courseId: activeCourseId,
+        score: currentScore,
+        total: questions.length,
+        percentage: (currentScore / questions.length) * 100,
+        date: new Date().toISOString()
+      };
+      
+      const newHistory = [...(user.testHistory || []), result];
+      updateUser({ testHistory: newHistory });
+    }
   };
 
   return (
