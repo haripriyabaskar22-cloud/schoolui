@@ -1,0 +1,104 @@
+import React from 'react';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
+import { Sun, Moon, LogOut, UserCircle, Home, Info, BookOpen, GraduationCap } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+
+const Navbar = () => {
+  const { user, logout, darkMode, toggleDarkMode } = useAuth();
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  const handleLogout = () => {
+    logout();
+    navigate('/login');
+  };
+
+  const navLinks = [
+    { path: '/', label: 'Home', icon: Home },
+    { path: '/about', label: 'About', icon: Info },
+    { path: '/courses', label: 'Courses', icon: BookOpen },
+  ];
+
+  return (
+    <nav className="sticky top-0 z-50 glass border-b border-gray-100 dark:border-gray-800">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex justify-between h-20 items-center">
+          
+          <div className="flex items-center gap-12">
+            <Link to="/" className="flex-shrink-0 flex items-center gap-3">
+              <div className="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center shadow-lg shadow-blue-500/20">
+                <GraduationCap className="text-white w-6 h-6" />
+              </div>
+              <span className="font-black text-2xl text-gray-900 dark:text-white tracking-tighter uppercase italic">
+                School<span className="text-blue-600">UI</span>
+              </span>
+            </Link>
+
+            {/* Desktop Navigation Navigation */}
+            <div className="hidden md:flex items-center gap-2">
+              {navLinks.map((link) => (
+                <Link
+                  key={link.path}
+                  to={link.path}
+                  className={`flex items-center gap-2 px-5 py-2.5 rounded-2xl text-sm font-black transition-all ${
+                    location.pathname === link.path
+                      ? 'bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400'
+                      : 'text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800 hover:text-gray-900 dark:hover:text-white'
+                  }`}
+                >
+                  <link.icon className="w-4 h-4" />
+                  {link.label}
+                </Link>
+              ))}
+            </div>
+          </div>
+          
+          <div className="flex items-center gap-4">
+            <button
+              onClick={toggleDarkMode}
+              className="p-3 rounded-2xl hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors text-gray-500 dark:text-gray-400"
+            >
+              {darkMode ? <Sun className="w-5 h-5 text-yellow-500" /> : <Moon className="w-5 h-5" />}
+            </button>
+
+            {user ? (
+              <div className="flex items-center gap-4 pl-4 border-l border-gray-100 dark:border-gray-800">
+                <Link to="/dashboard" className="hidden lg:block text-sm font-black text-blue-600 dark:text-blue-400 hover:underline">
+                  Go to Dashboard
+                </Link>
+                <Link to="/profile" className="flex items-center gap-2 px-4 py-2 bg-gray-50 dark:bg-gray-800 rounded-2xl hover:bg-gray-100 dark:hover:bg-gray-700 transition-all border border-transparent hover:border-blue-100 dark:hover:border-blue-900">
+                  <UserCircle className="w-5 h-5 text-gray-400" />
+                  <span className="font-bold text-gray-900 dark:text-white text-sm">{user.name.split(' ')[0]}</span>
+                </Link>
+                <button
+                  onClick={handleLogout}
+                  className="p-3 rounded-2xl bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 hover:bg-red-100 transition-colors"
+                >
+                  <LogOut className="w-5 h-5" />
+                </button>
+              </div>
+            ) : (
+              <div className="flex items-center gap-3">
+                <Link
+                  to="/login"
+                  className="px-6 py-3 font-black text-sm text-gray-500 dark:text-gray-400 hover:text-gray-900 transition-colors"
+                >
+                  Login
+                </Link>
+                <Link
+                  to="/signup"
+                  className="bg-blue-600 hover:bg-blue-700 text-white px-7 py-3 rounded-2xl text-sm font-black transition-all shadow-xl shadow-blue-500/20 active:scale-95"
+                >
+                  Join Now
+                </Link>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </nav>
+  );
+};
+
+export default Navbar;
