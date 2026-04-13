@@ -25,6 +25,14 @@ const Test = () => {
       return;
     }
 
+    // Prevent Back Navigation during test
+    window.history.pushState(null, '', window.location.href);
+    const handlePopState = () => {
+      window.history.pushState(null, '', window.location.href);
+      setShowConfirm(true); // Alert rather than navigating back
+    };
+    window.addEventListener('popstate', handlePopState);
+
     const timer = setInterval(() => {
       setTimeRemaining((prev) => {
         if (prev <= 1) {
@@ -37,7 +45,10 @@ const Test = () => {
       });
     }, 1000);
 
-    return () => clearInterval(timer);
+    return () => {
+      clearInterval(timer);
+      window.removeEventListener('popstate', handlePopState);
+    };
   }, [questions, navigate, setTimeRemaining, finishTest]);
 
   const currentQuestion = questions[currentQuestionIndex];

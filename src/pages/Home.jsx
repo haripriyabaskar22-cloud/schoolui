@@ -13,15 +13,13 @@ const Home = () => {
     <div className="flex-grow flex flex-col items-center -mt-20 bg-white dark:bg-gray-950 transition-colors duration-500 w-full min-h-screen relative overflow-hidden">
       
       {/* Background Polish */}
-      <div className="absolute top-0 left-0 w-full h-[600px] sm:h-[1000px] pointer-events-none">
-        <img src="/student_bg.png" alt="Students Background" className="absolute inset-0 w-full h-full object-cover object-top opacity-60 dark:opacity-50" />
-        <div className="absolute inset-0 bg-gradient-to-b from-white/10 via-white/40 to-white dark:from-gray-950/10 dark:via-gray-950/40 dark:to-gray-950"></div>
+      <div 
+        className="absolute top-0 left-0 w-full h-[100vh] pointer-events-none"
+        style={{ WebkitMaskImage: 'linear-gradient(to bottom, black 30%, transparent 100%)', maskImage: 'linear-gradient(to bottom, black 30%, transparent 100%)' }}
+      >
+        <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" alt="Book Background" className="absolute inset-0 w-full h-full object-cover object-center opacity-30 dark:opacity-20" />
       </div>
       
-      {/* Premium Blobs */}
-      <div className="absolute top-40 -left-64 w-[700px] h-[700px] bg-blue-500/10 rounded-full mix-blend-multiply filter blur-[120px] opacity-40 dark:opacity-5 animate-blob"></div>
-      <div className="absolute bottom-40 -right-64 w-[700px] h-[700px] bg-purple-500/10 rounded-full mix-blend-multiply filter blur-[120px] opacity-40 dark:opacity-5 animate-blob animation-delay-4000"></div>
-
       {/* Hero Section */}
       <main className="z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 sm:pt-48 text-center pb-10">
         <motion.div
@@ -67,21 +65,54 @@ const Home = () => {
             )}
           </div>
 
-          {/* Stats Bar to Fill the Gap */}
-          <div className="mt-16 grid grid-cols-1 sm:grid-cols-3 gap-8 max-w-4xl mx-auto border-t border-gray-100 dark:border-gray-800 pt-12">
-            <div>
-              <p className="text-4xl font-black text-blue-600">10,000+</p>
-              <p className="text-sm font-bold text-gray-400 uppercase tracking-widest mt-1">Active Students</p>
-            </div>
-            <div>
-              <p className="text-4xl font-black text-indigo-600">98%</p>
-              <p className="text-sm font-bold text-gray-400 uppercase tracking-widest mt-1">Success Rate</p>
-            </div>
-            <div>
-              <p className="text-4xl font-black text-purple-600">24/7</p>
-              <p className="text-sm font-bold text-gray-400 uppercase tracking-widest mt-1">Expert Support</p>
-            </div>
-          </div>
+          {/* Animated Stats Bar */}
+          <motion.div 
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={{
+               visible: { transition: { staggerChildren: 0.3 } },
+               hidden: {}
+            }}
+            className="mt-32 mb-16 grid grid-cols-1 sm:grid-cols-3 gap-8 sm:gap-12 max-w-6xl mx-auto px-4"
+          >
+            {[
+              { value: "10,000+", label: "Active Students", color: "text-white", bg: "bg-gradient-to-br from-blue-500 to-blue-700", shadow: "shadow-blue-500/50" },
+              { value: "98%", label: "Success Rate", color: "text-white", bg: "bg-gradient-to-br from-indigo-500 to-indigo-700", shadow: "shadow-indigo-500/50" },
+              { value: "24/7", label: "Expert Support", color: "text-white", bg: "bg-gradient-to-br from-purple-500 to-purple-700", shadow: "shadow-purple-500/50" }
+            ].map((stat, idx) => (
+              <motion.div
+                key={idx}
+                variants={{
+                   hidden: { opacity: 0, y: 100, rotateX: -45, scale: 0.8 },
+                   visible: { opacity: 1, y: 0, rotateX: 0, scale: 1, transition: { type: "spring", bounce: 0.5, duration: 2 } }
+                }}
+                whileHover={{ 
+                  scale: 1.1, 
+                  y: -20,
+                  rotate: [0, -3, 3, -3, 0],
+                  transition: { rotate: { repeat: Infinity, duration: 0.8 } }
+                }}
+                className={`relative overflow-hidden p-10 rounded-[2.5rem] shadow-2xl ${stat.shadow} ${stat.bg} flex flex-col items-center justify-center transform-gpu`}
+              >
+                {/* Background animated highlight */}
+                <motion.div 
+                  className="absolute inset-0 bg-white/20 blur-xl rounded-full"
+                  animate={{ scale: [1, 2, 1], opacity: [0, 0.5, 0], x: [-50, 50, -50], y: [-50, 50, -50] }}
+                  transition={{ repeat: Infinity, duration: 5 + idx, ease: "linear" }}
+                />
+
+                <motion.p 
+                  animate={{ scale: [1, 1.15, 1], textShadow: ["0px 0px 0px rgba(255,255,255,0)", "0px 0px 20px rgba(255,255,255,0.8)", "0px 0px 0px rgba(255,255,255,0)"] }} 
+                  transition={{ repeat: Infinity, duration: 2, delay: idx * 0.4, ease: "easeInOut" }}
+                  className={`text-5xl sm:text-6xl font-[1000] ${stat.color} mb-4 relative z-10 drop-shadow-lg`}
+                >
+                  {stat.value}
+                </motion.p>
+                <p className="text-sm sm:text-base font-black text-white/90 uppercase tracking-[0.25em] relative z-10 drop-shadow-md text-center">{stat.label}</p>
+              </motion.div>
+            ))}
+          </motion.div>
         </motion.div>
 
 
@@ -163,68 +194,7 @@ const Home = () => {
         </motion.div>
       </section>
 
-      {/* NEW: AI Learning Section */}
-      <section className="z-10 w-full max-w-7xl mx-auto px-4 py-20">
-        <div className="bg-gradient-to-br from-blue-600 to-indigo-700 rounded-[4rem] p-12 md:p-24 text-white relative overflow-hidden text-center md:text-left flex flex-col md:flex-row items-center gap-16">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-white/10 rounded-full blur-[100px] -translate-y-1/2 translate-x-1/2"></div>
-          
-          <div className="flex-grow z-10">
-            <span className="inline-flex items-center gap-2 bg-white/20 px-4 py-2 rounded-full text-xs font-black uppercase tracking-widest mb-6">
-              <Zap className="w-4 h-4 text-yellow-300" />
-              Next-Gen Learning
-            </span>
-            <h2 className="text-4xl md:text-6xl font-[1000] mb-8 leading-[1.1]">AI-Powered Insights <br /> For Every Student.</h2>
-            <p className="text-blue-100 text-xl md:text-2xl mb-12 max-w-2xl leading-relaxed">
-              Our advanced AI algorithms analyze your mistakes in real-time to generate custom practice paths that guarantee score improvement.
-            </p>
-            <div className="flex flex-wrap justify-center md:justify-start gap-6">
-              <div className="flex items-center gap-3 bg-white/10 px-6 py-4 rounded-3xl backdrop-blur-sm border border-white/10">
-                <Brain className="w-6 h-6 text-white" />
-                <span className="font-bold">Neural Evaluation</span>
-              </div>
-              <div className="flex items-center gap-3 bg-white/10 px-6 py-4 rounded-3xl backdrop-blur-sm border border-white/10">
-                <Target className="w-6 h-6 text-white" />
-                <span className="font-bold">Precision Mapping</span>
-              </div>
-            </div>
-          </div>
 
-          <motion.div 
-            initial={{ y: 50, opacity: 0 }}
-            whileInView={{ y: 0, opacity: 1 }}
-            className="w-full max-w-md z-10"
-          >
-            <div className="bg-white/10 backdrop-blur-xl border border-white/20 rounded-[3rem] p-8 shadow-2xl">
-              <div className="flex items-center gap-4 mb-8">
-                <div className="w-12 h-12 bg-white rounded-2xl flex items-center justify-center text-blue-600">
-                  <Brain className="w-6 h-6" />
-                </div>
-                <div className="text-left">
-                  <h4 className="font-black text-lg">AI Tutor Feedback</h4>
-                  <p className="text-xs text-blue-200 uppercase font-bold">Analysis Complete</p>
-                </div>
-              </div>
-              <div className="space-y-6">
-                {[
-                  { label: "Critical Weakness", value: "Complex Algebra", color: "bg-red-400" },
-                  { label: "Strength Area", value: "Logical Reasoning", color: "bg-green-400" },
-                  { label: "Improvement Plan", value: "Ready to Download", color: "bg-blue-400" }
-                ].map((item, i) => (
-                  <div key={i} className="space-y-2">
-                    <div className="flex justify-between text-sm">
-                      <span className="text-blue-100 font-medium">{item.label}</span>
-                      <span className="text-white font-black">{item.value}</span>
-                    </div>
-                    <div className="w-full h-2 bg-white/10 rounded-full overflow-hidden">
-                      <div className={`h-full ${item.color} w-3/4 animate-pulse`}></div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </motion.div>
-        </div>
-      </section>
 
       {/* NEW: Subject Grid Section */}
       <section className="z-10 w-full max-w-7xl mx-auto px-4 py-20 text-center">
@@ -338,16 +308,7 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Trust Bar */}
-      <div className="w-full bg-white dark:bg-gray-950 py-16 border-t border-gray-100 dark:border-gray-900">
-         <div className="max-w-7xl mx-auto flex flex-wrap justify-center gap-16 md:gap-32 opacity-25 grayscale hover:grayscale-0 transition-all duration-700">
-            <Shield className="w-12 h-12" />
-            <Rocket className="w-12 h-12" />
-            <Target className="w-12 h-12" />
-            <Award className="w-12 h-12" />
-            <BookOpen className="w-12 h-12" />
-         </div>
-      </div>
+
     </div>
   );
 };
